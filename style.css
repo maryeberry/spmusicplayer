@@ -1,0 +1,394 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #121212;
+  color: #fff;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ---- LOGIN ---- */
+#login-screen {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.login-card {
+  text-align: center;
+  padding: 40px;
+  background: #1e1e1e;
+  border-radius: 12px;
+  max-width: 380px;
+  width: 90%;
+}
+
+.login-card h1 {
+  font-size: 26px;
+  margin: 12px 0 8px;
+}
+
+.login-card p {
+  color: #aaa;
+  margin-bottom: 12px;
+  font-size: 14px;
+}
+
+.note {
+  background: #2a2a2a;
+  padding: 10px;
+  border-radius: 8px;
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+
+.file-warning {
+  background: #3a1a1a;
+  border: 1px solid #e07;
+  color: #f88;
+  font-size: 13px;
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  line-height: 1.6;
+}
+
+.file-warning code {
+  background: #222;
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-family: monospace;
+}
+
+.redirect-uri {
+  background: #111;
+  border: 1px solid #1DB954;
+  color: #1DB954;
+  font-family: monospace;
+  font-size: 13px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  word-break: break-all;
+  margin-bottom: 16px;
+  cursor: pointer;
+  title: "Click to copy";
+}
+
+/* ---- BUTTONS ---- */
+.btn-green {
+  background: #1DB954;
+  color: #000;
+  border: none;
+  padding: 10px 24px;
+  border-radius: 50px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.btn-green:hover {
+  background: #1ed760;
+}
+
+.btn-outline {
+  background: none;
+  color: #fff;
+  border: 1px solid #555;
+  padding: 7px 16px;
+  border-radius: 50px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.btn-outline:hover {
+  border-color: #fff;
+}
+
+/* ---- NAVBAR ---- */
+.navbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 20px;
+  background: #000;
+  flex-wrap: wrap;
+}
+
+.brand {
+  font-size: 16px;
+  font-weight: bold;
+  color: #1DB954;
+  margin-right: 8px;
+}
+
+#search-input {
+  padding: 8px 16px;
+  border-radius: 50px;
+  border: none;
+  background: #2a2a2a;
+  color: #fff;
+  font-size: 14px;
+  width: 240px;
+  outline: none;
+}
+
+.user-area {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+#user-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #555;
+  object-fit: cover;
+}
+
+#user-name {
+  font-size: 13px;
+}
+
+/* ---- CONTENT ---- */
+.content {
+  padding: 20px;
+  height: calc(100vh - 56px - 80px);
+  overflow-y: auto;
+}
+
+#results-heading {
+  font-size: 18px;
+  margin-bottom: 14px;
+}
+
+#track-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 16px;
+}
+
+/* ---- TRACK CARD ---- */
+.track-card {
+  background: #1e1e1e;
+  border-radius: 8px;
+  padding: 12px;
+  cursor: pointer;
+}
+
+.track-card:hover {
+  background: #2a2a2a;
+}
+
+.track-card.active {
+  outline: 2px solid #1DB954;
+}
+
+.track-card img {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 6px;
+  object-fit: cover;
+  margin-bottom: 8px;
+}
+
+.track-name {
+  font-size: 13px;
+  font-weight: bold;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.track-artist {
+  font-size: 12px;
+  color: #aaa;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---- EMPTY STATE ---- */
+.empty-state {
+  text-align: center;
+  margin-top: 80px;
+  color: #555;
+}
+
+.empty-state .empty-icon {
+  font-size: 48px;
+  margin-bottom: 12px;
+}
+
+/* ---- PLAYER BAR ---- */
+.player-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 80px;
+  background: #1e1e1e;
+  border-top: 1px solid #333;
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  gap: 16px;
+}
+
+.player-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 180px;
+}
+
+.player-left img {
+  width: 48px;
+  height: 48px;
+  border-radius: 4px;
+  background: #333;
+  object-fit: cover;
+}
+
+.now-title {
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.now-artist {
+  font-size: 12px;
+  color: #aaa;
+}
+
+.player-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  flex: 1;
+}
+
+.controls-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ctrl-btn {
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.ctrl-btn:hover {
+  color: #1DB954;
+}
+
+.play-btn {
+  font-size: 26px;
+}
+
+.progress-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  max-width: 360px;
+}
+
+.progress-wrap span {
+  font-size: 11px;
+  color: #aaa;
+  min-width: 30px;
+}
+
+.progress-bar {
+  flex: 1;
+  height: 4px;
+  background: #444;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.progress-fill {
+  height: 100%;
+  background: #1DB954;
+  border-radius: 4px;
+  width: 0%;
+}
+
+.player-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+#volume-slider {
+  width: 80px;
+  accent-color: #1DB954;
+  cursor: pointer;
+}
+
+/* ---- LIGHT MODE ---- */
+body.light {
+  background: #f5f5f5;
+  color: #121212;
+}
+
+body.light .login-card {
+  background: #ffffff;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.1);
+}
+
+body.light .login-card p { color: #555; }
+
+body.light .note { background: #eee; }
+
+body.light .file-warning { background: #fff0f0; color: #c00; }
+body.light .file-warning code { background: #eee; }
+
+body.light .redirect-uri { background: #f0fff4; }
+
+body.light .navbar { background: #ffffff; border-bottom: 1px solid #ddd; }
+
+body.light #search-input {
+  background: #eeeeee;
+  color: #121212;
+}
+
+body.light .btn-outline {
+  color: #121212;
+  border-color: #bbb;
+}
+body.light .btn-outline:hover { border-color: #333; }
+
+body.light .track-card { background: #ffffff; box-shadow: 0 1px 6px rgba(0,0,0,0.08); }
+body.light .track-card:hover { background: #f0f0f0; }
+
+body.light .track-artist { color: #666; }
+
+body.light .empty-state { color: #999; }
+
+body.light .player-bar {
+  background: #ffffff;
+  border-top: 1px solid #ddd;
+}
+
+body.light .ctrl-btn { color: #121212; }
+body.light .ctrl-btn:hover { color: #1DB954; }
+
+body.light .progress-bar { background: #ccc; }
+body.light .progress-wrap span { color: #666; }
+
+body.light .now-artist { color: #666; }
